@@ -1,21 +1,18 @@
 public class Patient {
-   final String id;
-   final String name;
-   int severity;
-   final long sequence;
+    final String id;
+    final String name;
+    int severity;
+    final long sequence;
 
-   Patient(String var1, String var2, int var3, long var4) {
-      this.id = var1;
-      this.name = var2;
-      this.severity = var3;
-      this.sequence = var4;
-   }
+    Patient(String id, String name, int severity, long sequence) {
+        this.id = id;
+        this.name = name;
+        this.severity = severity;
+        this.sequence = sequence;
+    }
 
-   boolean isBefore(Patient var1) {
-      if (this.severity != var1.severity) {
-         return this.severity < var1.severity;
-      } else {
-         return this.sequence < var1.sequence;
-      }
-   }
+    boolean isBefore(Patient other) {
+        if (severity != other.severity) return severity < other.severity;
+        return sequence < other.sequence;
+    }
 }
