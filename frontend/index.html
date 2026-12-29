@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER Triage System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>Emergency Room Triage</h1></div>
+  <div class="tools"><span id="status">Connecting…</span><button id="theme" class="ghost">Dark mode</button></div>
+</header>
+<div id="stats"></div>
+<main>
+  <aside>
+    <section class="card">
+      <h2>Patient details</h2>
+      <label>Patient ID <input id="id" placeholder="P101"></label>
+      <label>Full name <input id="name" placeholder="Needed to admit"></label>
+      <label>Complaint <select id="complaint"></select></label>
+      <label>Severity <select id="severity"></select></label>
+      <small id="hint" aria-live="polite"></small>
+      <div class="buttons">
+        <button data-action="admit">Admit</button>
+        <button data-action="update">Update severity</button>
+        <button data-action="search">Search</button>
+        <button data-action="remove" class="danger">Remove</button>
+      </div>
+      <button id="sample" class="ghost wide">Add sample patients</button>
+      <small>Enter admits. Alt+S serves the next patient. Click a patient to select.</small>
+    </section>
+    <section class="card"><h2>Activity log</h2><ul id="log"></ul></section>
+  </aside>
+  <div class="content">
+    <section class="card next" id="nextCard">
+      <div><h2>Next patient</h2><p id="next">No one is waiting</p><small id="nextInfo"></small></div>
+      <button data-action="serve">Serve next</button>
+    </section>
+    <p id="message" role="status"></p>
+    <section class="card">
+      <div class="bar">
+        <h2>Waiting patients (<span id="count">0</span>)</h2>
+        <input id="filter" placeholder="Filter patients" aria-label="Filter by name, ID or complaint">
+        <select id="order" aria-label="Table order"><option value="heap">Heap order</option><option value="serve">Serving order</option></select>
+        <button id="export" class="ghost">Export CSV</button>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Index</th><th>ID</th><th>Name</th><th>Complaint</th><th>Severity</th><th>Arrival</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p id="empty">No patients to show. Admit one or add sample patients.</p>
+    </section>
+  </div>
+</main>
+<footer>This project is design by Muhammad_25BSSW070 & Syed Areez Shah_25BSSW044 <br>Hyderabad Institute for Technology and Management Sciences</footer>
+<script src="script.js"></script>
+</body>
+</html>
